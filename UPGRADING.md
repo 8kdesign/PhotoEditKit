@@ -13,6 +13,15 @@ and metadata are kept as before. A 10-bit HEIC is larger: about 2.4× the
 8-bit one on the test photos. If you render with `renderForExport` and
 encode yourself, pass `tenBit: true` for a HEIC.
 
+### Faster suggestions for large photos
+
+Photos over 16 MP are now analysed on a copy 4,032 px on the long edge, the
+size of a 12 MP photo; the grain and the face's sharpness still read the
+full photo. On a Mac, an already decoded 48 MP photo's suggestions take
+279 ms instead of 513 ms, and a 28 MP one's 138 ms instead of 301 ms.
+Photos of 16 MP and under are unchanged. Suggestions for larger photos can
+differ slightly in their values; on the test photos no look changed.
+
 ### Original when nothing else is offered
 
 The AI suggestions are never an empty list now: when no look is worth

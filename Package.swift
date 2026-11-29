@@ -12,8 +12,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "PhotoEditKit",
-            url: "https://github.com/8kdesign/PhotoEditKit/releases/download/1.2.9/PhotoEditKit.xcframework.zip",
-            checksum: "00596b1c6037e734f37f3e5b5a57b0f3c60b44831de60eebd7e0004faa69c42f"
+            url: "https://github.com/8kdesign/PhotoEditKit/releases/download/1.2.10/PhotoEditKit.xcframework.zip",
+            checksum: "333ce25c8647a7e239083fb39cfa21648f1d5f35d8f5613b26c06f5ada2d9f6c"
         )
     ]
 )
