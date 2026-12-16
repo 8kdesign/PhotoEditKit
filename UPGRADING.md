@@ -4,6 +4,55 @@ What to change in your app for each release, newest first.
 
 ## Unreleased
 
+### New Face Light setting
+
+A new slider, `EditSettingType.faceLight`, 0 … 1 and untouched at 0: it
+brightens the faces in the photo, by up to one stop at 1 and only as far as
+they are dark, so a well-lit face stays as it is. The faces are found when
+the edit is rendered. It sits in `availableEditSettings` right after Shadows,
+so an app that builds its slider list from it shows it with no change.
+
+- A `switch` over `EditSettingType` that lists every case without a
+  `default:` no longer compiles: handle `.faceLight` or add a `default:`.
+- An app with its own fixed list of sliders doesn't show it until it adds
+  it; the AI suggestions still apply it either way.
+- Lift Shadows now sets it on photos whose face is clearly darker than the
+  rest of the frame (a lamp-lit selfie under a bright wall), and lifts the
+  shadows a little less there. Such a photo now also gets the backlit
+  subject's stronger shadow lift in any light, not only in daylight. On the
+  test photos no other look changed.
+- `.faceLight` is in `VideoLook.excludedSettings`: a face found on one frame
+  and missed on the next would flicker. A Live Photo's movie is saved
+  without it too, while its still keeps it. An app with its own slider list
+  should leave Face Light out for videos.
+- The first render of a photo with Face Light finds its faces (about 150 ms
+  on a Mac at 12 MP); later renders of the same photo reuse them.
+- On Android, the CPU renderer has it: `aicore_render_faces` is
+  `aicore_render_scaled` with the faces in the picture (four floats each,
+  normalised, origin bottom left), and the suggestion pass uses the faces in
+  its request. The setting's key is `"faceLight"`. It is left out of
+  `aicore_render_lut`, since it isn't per-pixel colour; a host that renders
+  the edit itself needs its own version to show it. The Android library's
+  `renderedEdit` finds the faces itself.
+
+### New season themes
+
+Four new themes, **Spring**, **Summer**, **Autumn** and **Winter**: colour
+and tone grades that carry each season's mood. Each is offered only on
+photos it suits, and only the one or two seasons a photo fits best. Like the
+other themes, they come only with `includeThemes: true` (or
+`EditController.offersThemeSuggestions`), after the regular list and marked
+`isTheme`.
+
+- `AILook` has four new cases: `.spring`, `.summer`, `.autumn`, `.winter`.
+  A `switch` over `AILook` that lists every case without a `default:` no
+  longer compiles.
+- To leave them out, pass them in `disabledLooks`.
+- They are offered for videos too: they only change colour and tone.
+- On Android (`aicore_suggest`), they come back as `"spring"`, `"summer"`,
+  `"autumn"` and `"winter"` with `"isTheme": true` once `libAICore` is
+  rebuilt.
+
 ### 10-bit HEIC exports
 
 `exportData` and `exportLivePhoto` with `type: .heic` now render at 10 bits a

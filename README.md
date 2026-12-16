@@ -41,7 +41,7 @@ if let config = AIPostProcessingHelper.topSuggestion(for: photo, metadata: prope
   Recover Highlights, Warm Up, Cool Down, Clean Up) resolve exposure, cast,
   noise and soft-face flaws. Stylistic recipes (Vivid, Punch, Muted, Soft) apply nuanced
   looks dynamically calibrated to each photo, and opt-in themes (Manga, B&W,
-  Film, Matte, Digicam) restyle it. [See all recipes](#the-recipes).
+  Film, Matte, Digicam and the four seasons) restyle it. [See all recipes](#the-recipes).
 - **Skin tone preservation.** Safeguards facial skin hue and saturation across all
   recipes, keeping skin tones natural even under aggressive color moves.
 - **On-device preference learning.** Adapts suggestions to user choices and
@@ -308,6 +308,7 @@ let gentler = EditConfig(properties: properties, crop: config.crop, editRotation
 | `.contrast` | −0.5 … 0.5 | |
 | `.blackPoint` | −1 … 1 | positive takes milky blacks to black and keeps the highlights; negative lifts black to a faded grey |
 | `.shadow` | −1 … 1 | positive values lift shadow detail |
+| `.faceLight` | 0 … 1 | "Face Light": brightens the faces, by up to one stop at 1 and only as far as they are dark; Vision finds the faces when the edit is rendered, then they are kept for that picture. Lift Shadows sets it on photos with a clearly dark face. Not on videos or a Live Photo's movie |
 | `.highlight` | −1 … 1 | negative values recover clipped highlights; positive values push highlights up and clip them hard at white, one colour channel at a time, like an old camera sensor (a sky turns cyan before white, and no HDR headroom is kept) |
 | `.saturation` | −1 … 1 | |
 | `.vibrance` | −1 … 1 | boosts muted colours while protecting skin tones, neutral grays, and already-vivid hues |
@@ -441,7 +442,7 @@ using optional parameters:
   Without it, Original is still returned on its own when no look is worth
   offering at all, so the list is never empty.
 - **`includeThemes: true`** Appends stylized [themes](#themes) that suit the photo
-  (Manga, B&W, Film, Matte or Digicam) after corrections and regular styles, outside the
+  (Manga, B&W, Film, Matte, Digicam, Spring, Summer, Autumn or Winter) after corrections and regular styles, outside the
   count limit, with `isTheme` set (disabled by default). Themes never alter which
   other suggestions are offered or their order. With `EditController`, set
   `offersThemeSuggestions`.
@@ -596,6 +597,10 @@ offered with `includeThemes: true`, always after the corrections and styles.
 | Film | A print from colour negative film: muted colour (greens most of all, turned toward olive, and blues toward teal), strong contrast that follows the photo's own light, highlights rolled off, a little warmth and green tint, and a very subtle vignette. Slightly darker than the photo, but eases off on faces and on a subject that is already dark. Not offered on night or dark photos. |
 | Matte | A faded print: softened blacks, gentler colour and a light vignette. Fades more on a contrasty photo, less on a flat one, and lifts deep blacks less. Not offered at night or in a dim room, on a photo with a strong warm cast, or on food. |
 | Digicam | An early-2000s point-and-shoot: overexposed, more on brighter photos up to a point (at most about +0.2 exposure, and none on photos already bright), with highlights clipped hard to white the way a small sensor clipped them (`.highlight` +0.5), so a sky turns cyan and skin yellowish on the way to white, flat midtones with greyish, muddy blacks, a cool blue-cyan cast (coolest in the shade), thin colour apart from cyan-blue skies, a low-resolution softness (`.lofi`) with fine detail lightly smeared (slightly negative `.sharpness`), colour sensor noise (`.noise`), more on dim photos, and a light vignette on bright photos or a dark one on dark photos. Blacks are always lifted to a grey, most on dark and night photos, eased only on dark skin. Offered on any photo, dark and night ones included, but not for videos. |
+| Spring | Fresh and light: brighter (through the midtones, so a pale sky isn't blown), open shadows, softer contrast and pastel colour — greens turned toward a fresh yellow-green and lightened, pinks and lilacs lifted — with a faint rosy tint. Offered on fresh green or pink blossom outdoors in daylight, not in warm sunset light. |
+| Summer | Bright sun: a little brighter, punchier contrast, warmer light (less on a photo already warm), richer colour, a deeper blue sky and turquoise water. Offered outdoors in bright sun, best under a blue sky. |
+| Autumn | Golden: warm light and warmer shadows, orange and red deepened, greens turned toward olive and gold and quieter, blues pulled back, a little more contrast and a light vignette; kept at the photo's brightness. Less warmth on a photo with a lot of white. Offered where the photo has warm colour outdoors in daylight, not on green-dominated frames. |
+| Winter | Cold and crisp: cooler light and cooler shadows, colour thinned apart from blue, warm colours quietened, a little brighter, slightly more contrast and edge. Offered outdoors on snowy, white or grey, colourless frames; never indoors, in warm or lamp light, on leafy frames, or on food. |
 
 ### Every recipe
 
